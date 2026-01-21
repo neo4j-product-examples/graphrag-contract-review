@@ -1,0 +1,88 @@
+version: 1
+categories:
+  termination:
+    weight: 1.2
+  indemnity:
+    weight: 1.4
+  liability:
+    weight: 1.3
+  payment:
+    weight: 1.1
+  confidentiality:
+    weight: 1.0
+  ip:
+    weight: 1.2
+
+severity_weights:
+  low: 1
+  medium: 2
+  high: 3
+  critical: 4
+
+rules:
+  - id: TERM_FOR_CONVENIENCE_CUSTOMER_ONLY
+    category: termination
+    severity: high
+    points: 18
+    description: "Customer can terminate for convenience; vendor cannot."
+    match:
+      any:
+        - regex: "(terminate|termination).{0,80}for convenience"
+        - regex: "customer may terminate.{0,120}(at any time|without cause)"
+      not_any:
+        - regex: "vendor may terminate.{0,120}(for convenience|without cause)"
+    remediation: "Add mutual termination for convenience with notice period and fees."
+
+  - id: INDEMNITY_UNCAPPED_BROAD
+    category: indemnity
+    severity: critical
+    points: 25
+    description: "Broad indemnity obligation appears uncapped or one-sided."
+    match:
+      any:
+        - regex: "(indemnif(y|ies|ication)).{0,120}(all claims|any and all claims|any claims whatsoever)"
+      not_any:
+        - regex: "(cap|limit(ed)?).{0,80}(indemnif|liabil)"
+    remediation: "Limit scope + add cap; exclude indirect/consequential damages."
+
+  - id: LIABILITY_CONSEQUENTIAL_INCLUDED
+    category: liability
+    severity: medium
+    points: 12
+    description: "Consequential/indirect damages not excluded."
+    match:
+      any:
+        - regex: "(consequential|indirect|special|punitive) damages"
+      not_any:
+        - regex: "(exclude|excluded|no event).{0,80}(consequential|indirect|special|punitive)"
+    remediation: "Add mutual exclusion for consequential/indirect damages."
+
+  - id: PAYMENT_NET_OVER_60
+    category: payment
+    severity: medium
+    points: 10
+    description: "Payment terms longer than Net 60."
+    match:
+      any:
+        - regex: "net\\s*(6[1-9]|[7-9]\\d|\\d{3,})"
+    remediation: "Negotiate Net 30/45/60; add late fee language."
+
+  - id: CONFIDENTIALITY_PERPETUAL
+    category: confidentiality
+    severity: low
+    points: 6
+    description: "Confidentiality obligation appears perpetual."
+    match:
+      any:
+        - regex: "(confidential(ity)?).{0,120}(perpetual|in perpetuity|forever)"
+    remediation: "Set term (e.g., 3–5 years) with trade-secret carveout."
+
+  - id: IP_ASSIGNMENT_VENDOR_TO_CUSTOMER
+    category: ip
+    severity: high
+    points: 18
+    description: "IP assignment or work-made-for-hire language that overreaches."
+    match:
+      any:
+        - regex: "(work made for hire|assign(s|ment)?).{0,120}(all right|all title|all interest)"
+    remediation: "Limit assignment to deliverables; preserve pre-existing IP."
