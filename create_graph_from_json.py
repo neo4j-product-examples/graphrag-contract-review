@@ -98,20 +98,30 @@ JSON_CONTRACT_FOLDER = './data/output/'
 driver = GraphDatabase.driver(NEO4J_URI, auth=(NEO4J_USER, NEO4J_PASSWORD))
 
 
+json_contracts = [
+    filename for filename in os.listdir(JSON_CONTRACT_FOLDER)
+    if filename.endswith(".json") and not filename.endswith(".risk.json")
+]
 
-json_contracts = [filename for filename in os.listdir(JSON_CONTRACT_FOLDER) if filename.endswith('.json')]
 contract_id = 1
 for json_contract in json_contracts:
   with open(JSON_CONTRACT_FOLDER + json_contract,'r') as file:
     json_string = file.read()
     json_data = json.loads(json_string)
+
+    if "agreement" not in json_data:
+      print(f"Skipping non-contract JSON: {json_contract}")
+      continue
+
     agreement = json_data['agreement']
     agreement['contract_id'] = contract_id
-    driver.execute_query(CREATE_GRAPH_STATEMENT,  data=json_data)
-    contract_id+=1
+    driver.execute_query(CREATE_GRAPH_STATEMENT, data=json_data)
+    contract_id += 1
+
+   
     
 
 create_full_text_indices(driver)
 driver.execute_query(CREATE_VECTOR_INDEX_STATEMENT)
-print ("Generating Embeddings for Contract Excerpts...")
-driver.execute_query(EMBEDDINGS_STATEMENT, token = OPENAI_API_KEY)
+print("Skipping embeddings (GenAI not enabled for local Neo4j).")
+
