@@ -1,3 +1,18 @@
+This project uses a **mock extraction layer by default** to ensure deterministic execution and avoid external API dependencies during development.
+
+The extraction stage is designed as a **pluggable component**:
+- In this repository, contract data is loaded from pre-generated JSON files.
+- In production, this layer can be replaced with an LLM-based extractor (e.g., OpenAI Assistants) without modifying downstream logic.
+
+This design reflects real-world enterprise pipelines, where:
+- Extraction is decoupled from reasoning
+- Risk logic is deterministic and testable
+- AI providers can be swapped without breaking the system
+
+To enable live extraction:
+1. Provide an OpenAI API key
+2. Replace the mock `process_pdf()` function with the LLM-based extractor
+
 # GraphRAG in Commercial Contract Review
 
 This repository contains all of the code mentioned in [GraphRAG in Commercial Contract Review](https://medium.com/@edward.sandoval.2000/graphrag-in-commercial-contract-review-7d4a6caa6eb5).
