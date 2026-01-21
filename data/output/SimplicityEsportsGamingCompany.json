@@ -1,0 +1,38 @@
+{
+  "source_pdf": "SimplicityEsportsGamingCompany.pdf",
+  "contract_type": "Service Agreement",
+  "parties": [
+    {
+      "name": "Party A"
+    },
+    {
+      "name": "Party B"
+    }
+  ],
+  "effective_date": "2024-01-01",
+  "term": {
+    "type": "fixed",
+    "months": 12
+  },
+  "clauses": [
+    {
+      "type": "termination",
+      "notice_days": 30,
+      "text": "Either party may terminate with 30 days notice."
+    },
+    {
+      "type": "liability",
+      "cap_amount": null,
+      "text": "Liability cap not specified."
+    },
+    {
+      "type": "auto_renewal",
+      "enabled": true,
+      "text": "Renews automatically unless cancelled."
+    }
+  ],
+  "extracted_risk_flags": [
+    "missing_liability_cap",
+    "auto_renewal"
+  ]
+}
