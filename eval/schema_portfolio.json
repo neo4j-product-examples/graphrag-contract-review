@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "required": ["metadata", "portfolio_summary", "contracts", "findings", "validation"],
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "required": ["run_at", "min_severity", "input_contract_ids", "pdf_count"]
+    },
+    "portfolio_summary": {
+      "type": "object",
+      "required": [
+        "total_contracts",
+        "total_findings",
+        "severity_counts",
+        "top_risk_types",
+        "top_contracts"
+      ]
+    },
+    "contracts": { "type": "array" },
+    "findings": { "type": "array" },
+    "validation": { "type": "array" }
+  }
+}
