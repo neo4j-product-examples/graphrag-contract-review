@@ -1,0 +1,66 @@
+{
+  "metadata": {
+    "run_at": "2026-01-22T06:10:43.578404Z",
+    "min_severity": "High",
+    "input_contract_ids": [
+      "AtnInternational",
+      "CybergyHoldingsInc",
+      "SimplicityEsportsGamingCompany"
+    ],
+    "pdf_count": 3
+  },
+  "portfolio_summary": {
+    "total_contracts": 3,
+    "total_findings": 0,
+    "severity_counts": {},
+    "top_risk_types": [],
+    "top_contracts": [
+      {
+        "contract_id": "AtnInternational",
+        "risk_score_total": 0.0,
+        "max_severity": "Unknown",
+        "finding_count": 0
+      },
+      {
+        "contract_id": "CybergyHoldingsInc",
+        "risk_score_total": 0.0,
+        "max_severity": "Unknown",
+        "finding_count": 0
+      },
+      {
+        "contract_id": "SimplicityEsportsGamingCompany",
+        "risk_score_total": 0.0,
+        "max_severity": "Unknown",
+        "finding_count": 0
+      }
+    ]
+  },
+  "contracts": [
+    {
+      "contract_id": "AtnInternational",
+      "risk_score_total": 0.0,
+      "max_severity": "Unknown",
+      "finding_count": 0,
+      "top_risk_types": [],
+      "top_findings": []
+    },
+    {
+      "contract_id": "CybergyHoldingsInc",
+      "risk_score_total": 0.0,
+      "max_severity": "Unknown",
+      "finding_count": 0,
+      "top_risk_types": [],
+      "top_findings": []
+    },
+    {
+      "contract_id": "SimplicityEsportsGamingCompany",
+      "risk_score_total": 0.0,
+      "max_severity": "Unknown",
+      "finding_count": 0,
+      "top_risk_types": [],
+      "top_findings": []
+    }
+  ],
+  "findings": [],
+  "validation": []
+}
