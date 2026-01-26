@@ -1,0 +1,18 @@
+{
+  "source_pdf": "AtnInternational.pdf",
+  "contract_type": "Master Services Agreement",
+  "parties": [
+    {"name": "ATN International, Inc."},
+    {"name": "Vendor/Counterparty"}
+  ],
+  "effective_date": "2024-01-01",
+  "term": {"type": "initial", "months": 24},
+  "clauses": [
+    {"type": "termination", "notice_days": 30, "for_convenience": true},
+    {"type": "liability", "cap_amount": null, "exceptions": ["confidentiality", "IP infringement"]},
+    {"type": "indemnity", "present": true, "scope": "third-party claims"},
+    {"type": "auto_renewal", "enabled": true, "renewal_months": 12},
+    {"type": "data_protection", "present": true, "standard": "reasonable security measures"}
+  ]
+}
+
